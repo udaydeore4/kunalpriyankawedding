@@ -132,6 +132,7 @@ function applyLang(lang) {
     : (reelActive ? "Pause Reel" : "Play Reel");
 
   updateCountdown();
+  if (typeof updateCalendarLinks === "function") updateCalendarLinks();
   if (typeof updateGalleryStatus === "function") updateGalleryStatus();
 }
 
@@ -413,51 +414,66 @@ eventTabs.forEach((tab) => {
 
 const CALENDAR_EVENTS = {
   haldi: {
-    filename: "Kunal_Priyanka_Haldi_Sangeet.ics",
-    summary: "Kunal & Priyanka - Haldi & Sangeet",
     start: "20261224T170000",
     end: "20261224T220000",
-    desc: "Haldi & Sangeet Ceremony for Kunal & Priyanka at Geeta Lawns & Resort, Nashik."
+    en: {
+      summary: "Kunal & Priyanka - Haldi & Sangeet",
+      location: "Geeta Lawns & Resort, Near D.N. Patil Petrol Pump, At Gangapur, Nashik, Maharashtra",
+      desc: "Haldi & Sangeet Ceremony for Kunal & Priyanka (5:00 PM onwards) at Geeta Lawns & Resort, Gangapur, Nashik."
+    },
+    mr: {
+      summary: "कुणाल व प्रियंका - हळद व संगीत",
+      location: "गीता लॉन्स अँड रिसॉर्ट, डी. एन. पाटील पेट्रोल पंपाजवळ, गंगापूर, नाशिक",
+      desc: "कुणाल व प्रियंका यांचा हळद व संगीत सोहळा (सायं. ५:०० वाजल्यापासून) — गीता लॉन्स अँड रिसॉर्ट, गंगापूर, नाशिक."
+    }
   },
   vivah: {
-    filename: "Kunal_Priyanka_Shubh_Vivah.ics",
-    summary: "Kunal & Priyanka - Shubh Vivah (Muhurat 6:38 PM)",
-    start: "20261225T180000",
-    end: "20261225T230000",
-    desc: "Shubh Vivah Ceremony of Kunal & Priyanka (Shubh Muhurat: 6:38 PM) at Geeta Lawns & Resort, Nashik."
+    start: "20261225T183800",
+    end: "20261225T223800",
+    en: {
+      summary: "Kunal & Priyanka - Shubh Vivah (Muhurat 6:38 PM)",
+      location: "Geeta Lawns & Resort, Near D.N. Patil Petrol Pump, At Gangapur, Nashik, Maharashtra",
+      desc: "Shubh Vivah Ceremony of Kunal & Priyanka (Shubh Muhurat: 6:38 PM) at Geeta Lawns & Resort, Gangapur, Nashik."
+    },
+    mr: {
+      summary: "कुणाल व प्रियंका - शुभविवाह (मुहूर्त सायं. ६:३८ वा.)",
+      location: "गीता लॉन्स अँड रिसॉर्ट, डी. एन. पाटील पेट्रोल पंपाजवळ, गंगापूर, नाशिक",
+      desc: "कुणाल व प्रियंका यांचा शुभविवाह सोहळा (शुभमुहूर्त : सायं. ६:३८ वा.) — गीता लॉन्स अँड रिसॉर्ट, गंगापूर, नाशिक."
+    }
   }
 };
+
+function buildGoogleCalendarUrl(ev, lang) {
+  const copy = ev[lang] || ev.en;
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: copy.summary,
+    dates: `${ev.start}/${ev.end}`,
+    ctz: "Asia/Kolkata",
+    location: copy.location,
+    details: copy.desc
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+function updateCalendarLinks() {
+  document.querySelectorAll(".event-cal-btn").forEach((btn) => {
+    const ev = CALENDAR_EVENTS[btn.dataset.cal];
+    if (!ev) return;
+    btn.setAttribute("href", buildGoogleCalendarUrl(ev, currentLang));
+  });
+}
 
 document.querySelectorAll(".event-cal-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     const ev = CALENDAR_EVENTS[btn.dataset.cal];
     if (!ev) return;
-    const ics = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Kunal & Priyanka Wedding//EN",
-      "BEGIN:VEVENT",
-      `DTSTART;TZID=Asia/Kolkata:${ev.start}`,
-      `DTEND;TZID=Asia/Kolkata:${ev.end}`,
-      `SUMMARY:${ev.summary}`,
-      "LOCATION:Geeta Lawns & Resort, Near D.N. Patil Petrol Pump, Gangapur, Nashik",
-      `DESCRIPTION:${ev.desc}`,
-      "END:VEVENT",
-      "END:VCALENDAR"
-    ].join("\r\n");
-
-    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = ev.filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast(currentLang === "mr" ? "कॅलेंडर इव्हेंट डाउनलोड झाला" : "Calendar invite downloaded");
+    btn.setAttribute("href", buildGoogleCalendarUrl(ev, currentLang));
+    showToast(currentLang === "mr" ? "गुगल कॅलेंडर उघडत आहे..." : "Opening calendar to save event...");
   });
 });
+
+updateCalendarLinks();
 
 /* ----------------------------------------------------------
    5D. SECTION 5: COPY VENUE ADDRESS & FOOTER REPLAY
