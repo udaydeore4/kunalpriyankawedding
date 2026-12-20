@@ -30,10 +30,16 @@
   <section id="intro-curtain" class="intro-curtain" role="dialog" aria-modal="true" aria-label="Wedding Invitation Cover">
     <!-- Left & Right Photorealistic Doorway Halves (Seamless Split) -->
     <div class="curtain-panel curtain-left" aria-hidden="true">
-      <img src="./assets/curtain-door.jpg" alt="" class="curtain-img curtain-img-left" />
+      <picture>
+        <source media="(max-width: 768px)" srcset="./assets/curtain-door-mobile.jpg" />
+        <img src="./assets/curtain-door.jpg" alt="" class="curtain-img curtain-img-left" />
+      </picture>
     </div>
     <div class="curtain-panel curtain-right" aria-hidden="true">
-      <img src="./assets/curtain-door.jpg" alt="" class="curtain-img curtain-img-right" />
+      <picture>
+        <source media="(max-width: 768px)" srcset="./assets/curtain-door-mobile.jpg" />
+        <img src="./assets/curtain-door.jpg" alt="" class="curtain-img curtain-img-right" />
+      </picture>
     </div>
 
     <!-- Centered Floating Seal & Title (No Bulky Box!) -->
