@@ -1808,11 +1808,15 @@ body.revealed .hero-stagger {
 }
 
 @media (max-width: 768px) {
+  .curtain-img { object-fit: fill; }
   .hero-courtyard-bg {
+    top: 64px;
     background-image: url('./assets/hero-courtyard-mobile.jpg');
+    background-size: 100% 100%;
     background-position: center top;
   }
   .hero-center-mist {
+    top: 64px;
     background:
       radial-gradient(ellipse 68% 64% at 50% 54%, rgba(255, 251, 242, 0.54) 0%, rgba(255, 250, 238, 0.24) 68%, rgba(253, 243, 223, 0.06) 100%),
       linear-gradient(180deg, rgba(255, 251, 242, 0.14) 0%, transparent 24%, transparent 80%, rgba(250, 240, 218, 0.85) 100%);
@@ -1822,10 +1826,10 @@ body.revealed .hero-stagger {
 
 @media (max-width: 540px) {
   .brand-text { display: none; }
-  .hero-section { padding: 112px 14px 32px; }
+  .hero-section { padding: 132px 14px 32px; }
   .royal-name { font-size: clamp(2.15rem, 10.2vw, 3.05rem); letter-spacing: 0.04em; }
-  .hero-blessing-eyebrow { font-size: 9.8px; letter-spacing: 0.16em; max-width: 300px; margin: 0 auto 10px; line-height: 1.45; }
-  .hero-date-pill { padding: 8px 14px; font-size: 10.5px; max-width: 330px; }
+  .hero-blessing-eyebrow { font-size: 9.5px; letter-spacing: 0.14em; max-width: 245px; margin: 0 auto 10px; line-height: 1.45; }
+  .hero-date-pill { padding: 8px 14px; font-size: 10.5px; max-width: 320px; }
   .countdown-boxes { gap: 7px; grid-template-columns: repeat(4, minmax(56px, 76px)); }
   .cd-box { padding: 10px 4px 8px; }
   .hero-cta-row { gap: 9px; }
