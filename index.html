@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#8E1B24" />
+  <title>Kunal &amp; Priyanka — Shubh Vivah Invitation</title>
+  <meta name="description" content="Join Kunal &amp; Priyanka for Haldi &amp; Sangeet (24 Dec 2026) and Shubh Vivah (25 Dec 2026, Muhurat 6:38 PM) at Geeta Lawns &amp; Resort, Gangapur, Nashik." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kunal &amp; Priyanka — Shubh Vivah Invitation" />
+  <meta property="og:description" content="24 &amp; 25 December 2026 • Geeta Lawns &amp; Resort, Gangapur, Nashik. Tap to unveil the wedding invitation." />
+  <meta property="og:image" content="./assets/hero-courtyard.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238E1B24' stroke='%23F4CF7B' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='bold' fill='%23FFFBF2'%3EKP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="locked bg-paramparik">
+  <!-- Ambient Falling Petals Canvas (Marigold, Kumkum Rose, Toran Leaf) -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Magic Cursor / Touch Sparkle Trail -->
+  <div id="sparkle-layer" aria-hidden="true"></div>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 1A: ROYAL FLORAL HAVELI SPLIT-CURTAIN ENTRANCE    -->
+  <!-- ========================================================= -->
+  <section id="intro-curtain" class="intro-curtain" role="dialog" aria-modal="true" aria-label="Wedding Invitation Cover">
+    <!-- Left & Right Photorealistic Doorway Halves (Seamless Split) -->
+    <div class="curtain-panel curtain-left" aria-hidden="true">
+      <img src="./assets/curtain-door.jpg" alt="" class="curtain-img curtain-img-left" />
+    </div>
+    <div class="curtain-panel curtain-right" aria-hidden="true">
+      <img src="./assets/curtain-door.jpg" alt="" class="curtain-img curtain-img-right" />
+    </div>
+
+    <!-- Centered Floating Seal & Title (No Bulky Box!) -->
+    <div class="curtain-center">
+      <button type="button" id="seal-open-btn" class="seal-crest-btn" aria-label="Open Shubh Nimantran Crest">
+        <svg class="seal-ring-svg" viewBox="0 0 180 180" aria-hidden="true">
+          <circle cx="90" cy="90" r="84" fill="#FFFDF7" fill-opacity="0.92" stroke="#B88420" stroke-width="1.5" />
+          <circle cx="90" cy="90" r="76" fill="none" stroke="#8E1B24" stroke-width="1" stroke-dasharray="4 4" />
+          <g id="sealTriangles" stroke="#E68A00" stroke-width="0.9" fill="none" opacity="0.72"></g>
+        </svg>
+        <span class="seal-inner-text">
+          <span class="seal-tag" data-en="SHUBH VIVAH" data-mr="शुभविवाह">SHUBH VIVAH</span>
+          <span class="seal-kp">K <span class="font-script seal-amp">&amp;</span> P</span>
+          <span class="seal-date" data-en="24 • 25 DEC" data-mr="२४ • २५ डिसें.">24 • 25 DEC</span>
+        </span>
+      </button>
+
+      <p class="curtain-mantra" data-en="॥ श्री गणेशाय नमः ॥" data-mr="॥ श्री गणेशाय नमः ॥">॥ श्री गणेशाय नमः ॥</p>
+      <h2 class="curtain-names devotional-foil" data-en="KUNAL &amp; PRIYANKA" data-mr="कुणाल व प्रियंका">KUNAL &amp; PRIYANKA</h2>
+      <p class="curtain-venue" data-en="GEETA LAWNS &amp; RESORT • NASHIK" data-mr="गीता लॉन्स अँड रिसॉर्ट • नाशिक">GEETA LAWNS &amp; RESORT • NASHIK</p>
+
+      <button type="button" id="open-nimantran-btn" class="btn-paramparik pulse-auspicious">
+        <span data-en="Open Shubh Nimantran" data-mr="शुभ निमंत्रण उघडा">Open Shubh Nimantran</span>
+        <span aria-hidden="true">✦</span>
+      </button>
+      <p class="curtain-hint" data-en="Tap to unveil with warm traditional motion graphics" data-mr="पारंपारिक मंगल सोहळा पाहण्यासाठी स्पर्श करा">
+        Tap to unveil with warm traditional motion graphics
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- FIXED FROSTED TOP HEADER + TRI-COLOR SCROLL PROGRESS BAR  -->
+  <!-- ========================================================= -->
+  <header id="top-navbar" class="top-navbar">
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-badge" data-en="KP" data-mr="कुप्रि">KP</span>
+        <span class="brand-text" data-en="KUNAL &amp; PRIYANKA" data-mr="कुणाल व प्रियंका">KUNAL &amp; PRIYANKA</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Section Navigation">
+        <a href="#couple" data-en="THE COUPLE" data-mr="वर-वधू">THE COUPLE</a>
+        <a href="#gallery" data-en="PRE-WEDDING" data-mr="प्री-वेडिंग">PRE-WEDDING</a>
+        <a href="#events" data-en="CELEBRATIONS" data-mr="सोहळे">CELEBRATIONS</a>
+        <a href="#venue" data-en="VENUE" data-mr="ठिकाण">VENUE</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="reel-toggle-btn" class="nav-pill nav-pill-crimson" title="Auto-scroll showcase reel">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+          <span id="reel-btn-text" data-en="Play Reel" data-mr="रील पहा">Play Reel</span>
+        </button>
+        <button type="button" id="lang-toggle-btn" class="nav-pill nav-pill-gold" title="Switch language">
+          <span id="lang-btn-text">मराठी</span>
+        </button>
+        <button type="button" id="replay-intro-btn" class="nav-pill nav-pill-icon" title="Replay Shubh Nimantran Intro" aria-label="Replay intro">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 1B: SUNLIT FLORAL COURTYARD HERO (NO HEAVY BOX!)  -->
+  <!-- ========================================================= -->
+  <main>
+    <section id="hero" class="hero-section">
+      <!-- Sunlit Floral Courtyard Background Image + Ken Burns Motion -->
+      <div class="hero-courtyard-bg" aria-hidden="true"></div>
+      <div class="hero-center-mist" aria-hidden="true"></div>
+
+      <!-- Airy Centered Typography & Frosted Tiles Floating Over Courtyard -->
+      <div class="hero-stage">
+        <div class="ganesh-pill float-soft hero-stagger" style="--st: 0.08s">
+          <span class="diya-dot">●</span>
+          <span>॥ श्री गणेशाय नमः ॥</span>
+          <span class="diya-dot">●</span>
+        </div>
+
+        <p class="hero-blessing-eyebrow hero-stagger" style="--st: 0.16s"
+           data-en="WITH THE BLESSINGS OF ELDERS &amp; ALMIGHTY, WE WARMLY INVITE YOU TO"
+           data-mr="वडिलधाऱ्यांच्या व ईश्वराच्या आशीर्वादाने आपणांस सस्नेह निमंत्रण">
+          WITH THE BLESSINGS OF ELDERS &amp; ALMIGHTY, WE WARMLY INVITE YOU TO
+        </p>
+
+        <!-- Shimmering Foil Display Names — Always KUNAL first, then PRIYANKA -->
+        <h1 class="hero-names hero-stagger" style="--st: 0.24s">
+          <span class="royal-name devotional-foil" data-en="KUNAL" data-mr="कुणाल">KUNAL</span>
+          <span class="amp-row" aria-hidden="true">
+            <span class="gold-hairline"></span>
+            <span class="script-amp font-script" data-en="&amp;" data-mr="व">&amp;</span>
+            <span class="gold-hairline"></span>
+          </span>
+          <span class="royal-name devotional-foil" data-en="PRIYANKA" data-mr="प्रियंका">PRIYANKA</span>
+        </h1>
+
+        <p class="hero-invite-quote hero-stagger" style="--st: 0.34s"
+           data-en="A sacred union of two loving hearts, celebrated with floral grace, warmth, and timeless traditions."
+           data-mr="प्रेम, आनंद आणि सप्तपदीच्या पवित्र बंधनात बांधल्या जाणाऱ्या मंगल सोहळ्यास आपली स्नेहपूर्ण उपस्थिती प्रार्थनीय आहे.">
+          A sacred union of two loving hearts, celebrated with floral grace, warmth, and timeless traditions.
+        </p>
+
+        <!-- Date & Venue Frosted Pill -->
+        <div class="hero-date-pill hero-stagger" style="--st: 0.42s">
+          <span class="meta-icon" aria-hidden="true">📅</span>
+          <span data-en="24 &amp; 25 DECEMBER 2026" data-mr="२४ व २५ डिसेंबर २०२६">24 &amp; 25 DECEMBER 2026</span>
+          <span class="pill-star">✦</span>
+          <span class="meta-icon" aria-hidden="true">📍</span>
+          <span class="venue-green" data-en="GEETA LAWNS &amp; RESORT, NASHIK" data-mr="गीता लॉन्स अँड रिसॉर्ट, नाशिक">GEETA LAWNS &amp; RESORT, NASHIK</span>
+        </div>
+
+        <!-- Live Illuminated Countdown Cards (To 25 Dec 2026 • 6:38 PM) -->
+        <div class="countdown-block hero-stagger" style="--st: 0.52s">
+          <p class="countdown-title" data-en="AUSPICIOUS SHUBH MUHURAT BEGINS IN • 25 DEC, 6:38 PM" data-mr="शुभमुहूर्तास सुरुवात • २५ डिसेंबर, सायं. ६:३८ वा.">
+            AUSPICIOUS SHUBH MUHURAT BEGINS IN • 25 DEC, 6:38 PM
+          </p>
+          <div class="countdown-boxes">
+            <div class="cd-box">
+              <span id="cd-days" class="cd-value devotional-foil">--</span>
+              <span class="cd-label" data-en="DAYS" data-mr="दिवस">DAYS</span>
+            </div>
+            <div class="cd-box">
+              <span id="cd-hours" class="cd-value devotional-foil">--</span>
+              <span class="cd-label" data-en="HOURS" data-mr="तास">HOURS</span>
+            </div>
+            <div class="cd-box">
+              <span id="cd-mins" class="cd-value devotional-foil">--</span>
+              <span class="cd-label" data-en="MINS" data-mr="मिनिटे">MINS</span>
+            </div>
+            <div class="cd-box">
+              <span id="cd-secs" class="cd-value devotional-foil">--</span>
+              <span class="cd-label" data-en="SECS" data-mr="सेकंद">SECS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual Hero CTA Buttons -->
+        <div class="hero-cta-row hero-stagger" style="--st: 0.62s">
+          <a href="#events" class="btn-paramparik">
+            <span data-en="View Celebrations" data-mr="सोहळे पहा">View Celebrations</span>
+          </a>
+          <a href="#venue" class="btn-outline-gold">
+            <span data-en="Venue &amp; Directions" data-mr="ठिकाण व नकाशा">Venue &amp; Directions</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: GROOM & BRIDE INTERACTIVE FLORAL SPOTLIGHT     -->
+    <!-- ========================================================= -->
+    <section id="couple" class="couple-section">
+      <svg id="coupleMandalaLeft" class="couple-mandala couple-mandala-l" viewBox="0 0 320 320" aria-hidden="true"></svg>
+      <svg id="coupleMandalaRight" class="couple-mandala couple-mandala-r" viewBox="0 0 320 320" aria-hidden="true"></svg>
+
+      <div class="section-shell">
+        <header class="section-header reveal">
+          <p class="section-eyebrow" data-en="SHUBH VIVAH • TWO HEARTS, ONE JOURNEY" data-mr="शुभविवाह • दोन हृदये, एक मंगल प्रवास">
+            SHUBH VIVAH • TWO HEARTS, ONE JOURNEY
+          </p>
+          <h2 class="section-title devotional-foil" data-en="GROOM &amp; BRIDE" data-mr="वर आणि वधू">
+            GROOM &amp; BRIDE
+          </h2>
+          <div class="paramparik-divider" aria-hidden="true">
+            <span class="div-line div-line-l"></span>
+            <span class="div-emblem">✦</span>
+            <span class="div-line div-line-r"></span>
+          </div>
+          <p class="section-subtitle"
+             data-en="Rooted in love and brought together by destiny, blooming into a lifetime of togetherness."
+             data-mr="प्रेम, विश्वास आणि आनंदाने बहरलेल्या सहजीवनाची सुंदर सुरुवात.">
+            Rooted in love and brought together by destiny, blooming into a lifetime of togetherness.
+          </p>
+        </header>
+
+        <div class="couple-grid">
+          <!-- GROOM CARD (KUNAL FIRST) -->
+          <article class="couple-card paramparik-card tilt-card reveal reveal-delay-1" data-role="groom">
+            <div class="card-top-ribbon ribbon-groom" aria-hidden="true"></div>
+            <div class="card-glow-sheen" aria-hidden="true"></div>
+
+            <div class="jharokha-wrap">
+              <div class="jharokha-arch" id="groomArch">
+                <img id="groomPreviewImg" class="jharokha-photo" alt="Kunal portrait" hidden />
+                <div class="jharokha-placeholder" id="groomPlaceholder">
+                  <span class="monogram-crest" data-en="K" data-mr="कु">K</span>
+                  <span class="slot-caption" data-en="Portrait Frame • Kunal" data-mr="कुणाल • फोटो फ्रेम">Portrait Frame • Kunal</span>
+                </div>
+                <label class="photo-upload-chip" for="groomPhotoInput">
+                  <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                  <span data-en="Add Photo" data-mr="फोटो जोडा">Add Photo</span>
+                </label>
+                <input type="file" id="groomPhotoInput" accept="image/*" hidden />
+              </div>
+            </div>
+
+            <div class="couple-card-body">
+              <p class="role-badge role-groom" data-en="THE GROOM" data-mr="चि. • वर">THE GROOM</p>
+              <h3 class="person-name devotional-foil" data-en="Kunal Thete" data-mr="कुणाल थेटे">Kunal Thete</h3>
+              <p class="person-quote"
+                 data-en="Warm-hearted, steadfast, and counting every moment to the sacred pheras."
+                 data-mr="हसतमुख, प्रेमळ आणि नव्या सहजीवनाच्या प्रवासासाठी सज्ज.">
+                Warm-hearted, steadfast, and counting every moment to the sacred pheras.
+              </p>
+              <div class="trait-pills">
+                <span class="trait-pill" data-en="✦ Forever Priyanka's" data-mr="✦ प्रियंकाचा सोबती">✦ Forever Priyanka's</span>
+                <span class="trait-pill" data-en="✦ 25 Dec 2026" data-mr="✦ २५ डिसें. २०२६">✦ 25 Dec 2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CENTER CONNECTING FLORAL MEDALLION -->
+          <div class="couple-bridge reveal reveal-delay-2">
+            <button type="button" id="coupleHeartBtn" class="bridge-medallion" title="Tap for floral shower!" aria-label="Celebrate Kunal and Priyanka">
+              <svg class="medallion-ring" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="46" fill="none" stroke="#B88420" stroke-width="1" stroke-dasharray="3 4"/>
+                <circle cx="50" cy="50" r="39" fill="none" stroke="#8E1B24" stroke-width="0.8" opacity="0.6"/>
+              </svg>
+              <span class="font-script bridge-amp" data-en="&amp;" data-mr="व">&amp;</span>
+            </button>
+          </div>
+
+          <!-- BRIDE CARD (PRIYANKA) -->
+          <article class="couple-card paramparik-card tilt-card reveal reveal-delay-3" data-role="bride">
+            <div class="card-top-ribbon ribbon-bride" aria-hidden="true"></div>
+            <div class="card-glow-sheen" aria-hidden="true"></div>
+
+            <div class="jharokha-wrap">
+              <div class="jharokha-arch" id="brideArch">
+                <img id="bridePreviewImg" class="jharokha-photo" alt="Priyanka portrait" hidden />
+                <div class="jharokha-placeholder" id="bridePlaceholder">
+                  <span class="monogram-crest monogram-bride" data-en="P" data-mr="प्रि">P</span>
+                  <span class="slot-caption" data-en="Portrait Frame • Priyanka" data-mr="प्रियंका • फोटो फ्रेम">Portrait Frame • Priyanka</span>
+                </div>
+                <label class="photo-upload-chip" for="bridePhotoInput">
+                  <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                  <span data-en="Add Photo" data-mr="फोटो जोडा">Add Photo</span>
+                </label>
+                <input type="file" id="bridePhotoInput" accept="image/*" hidden />
+              </div>
+            </div>
+
+            <div class="couple-card-body">
+              <p class="role-badge role-bride" data-en="THE BRIDE" data-mr="चि. सौ. का. • वधू">THE BRIDE</p>
+              <h3 class="person-name devotional-foil" data-en="Priyanka Deore" data-mr="प्रियंका देवरे">Priyanka Deore</h3>
+              <p class="person-quote"
+                 data-en="Graceful, radiant, and the joyful heart of every cherished moment."
+                 data-mr="सोज्वळ, तेजस्वी आणि प्रत्येक आनंदी क्षणांची शोभा.">
+                Graceful, radiant, and the joyful heart of every cherished moment.
+              </p>
+              <div class="trait-pills">
+                <span class="trait-pill" data-en="✦ Forever Kunal's" data-mr="✦ कुणालची सखी">✦ Forever Kunal's</span>
+                <span class="trait-pill" data-en="✦ Nashik, MH" data-mr="✦ नाशिक, महाराष्ट्र">✦ Nashik, MH</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: PRE-WEDDING MOMENTS JHAROKHA GALLERY           -->
+    <!-- ========================================================= -->
+    <section id="gallery" class="gallery-section">
+      <div class="section-shell section-shell-wide">
+        <header class="section-header reveal">
+          <p class="section-eyebrow" data-en="PRE-WEDDING MEMORIES" data-mr="प्री-वेडिंग आठवणी">
+            PRE-WEDDING MEMORIES
+          </p>
+          <h2 class="section-title devotional-foil" data-en="OUR MOMENTS TOGETHER" data-mr="आमचे सुंदर क्षण">
+            OUR MOMENTS TOGETHER
+          </h2>
+          <div class="paramparik-divider" aria-hidden="true">
+            <span class="div-line div-line-l"></span>
+            <span class="div-emblem">
+              <svg class="divider-cam-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </span>
+            <span class="div-line div-line-r"></span>
+          </div>
+          <p class="section-subtitle"
+             data-en="Traditional jharokha frames reserved for Kunal &amp; Priyanka's pre-wedding couple photos. Tap any frame to preview your portraits in full view."
+             data-mr="कुणाल आणि प्रियंका यांच्या प्री-वेडिंग फोटोंसाठी सुंदर झरोखा फ्रेम्स. कोणत्याही फ्रेमवर स्पर्श करून फोटो पहा.">
+            Traditional jharokha frames reserved for Kunal &amp; Priyanka's pre-wedding couple photos. Tap any frame to preview your portraits in full view.
+          </p>
+        </header>
+
+        <!-- Interactive Status Toolbar -->
+        <div class="gallery-toolbar reveal">
+          <div class="studio-pill paramparik-card">
+            <span class="studio-count" id="galleryStatusText" data-en="0 / 4 Couple Photos Added" data-mr="० / ४ फोटो जोडले">
+              0 / 4 Couple Photos Added
+            </span>
+            <button type="button" id="openFirstLightboxBtn" class="btn-paramparik btn-sm" disabled>
+              <span data-en="View Fullscreen Slideshow" data-mr="स्लाईडशो पहा">View Fullscreen Slideshow</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4-Column Staggered Jharokha Arch Gallery Grid -->
+        <div class="gallery-grid">
+          <article class="gallery-card paramparik-card tilt-card reveal reveal-delay-1" data-slot="0">
+            <div class="gallery-arch-frame">
+              <img id="galleryImg0" class="gallery-photo" alt="The Beginning pre-wedding portrait" hidden />
+              <div id="galleryEmpty0" class="gallery-empty-state">
+                <div class="star-emblem" aria-hidden="true">✦</div>
+                <span class="frame-num" data-en="FRAME 01" data-mr="फ्रेम ०१">FRAME 01</span>
+                <span class="frame-reserved" data-en="Reserved for Pre-Wedding Photo" data-mr="प्री-वेडिंग फोटोसाठी राखीव">Reserved for Pre-Wedding Photo</span>
+              </div>
+              <button type="button" class="zoom-trigger" data-slot="0" aria-label="Expand Frame 01" hidden>⤢</button>
+              <label class="gallery-upload-btn" for="galleryInput0">
+                <span data-en="Add Couple Photo" data-mr="फोटो जोडा">Add Couple Photo</span>
+              </label>
+              <input type="file" id="galleryInput0" accept="image/*" hidden />
+            </div>
+            <div class="gallery-caption">
+              <h3 data-en="THE BEGINNING" data-mr="सुंदर सुरुवात">THE BEGINNING</h3>
+              <p data-en="Pre-Wedding Portrait I" data-mr="प्री-वेडिंग छायाचित्र १">Pre-Wedding Portrait I</p>
+            </div>
+          </article>
+
+          <article class="gallery-card paramparik-card tilt-card reveal reveal-delay-2" data-slot="1">
+            <div class="gallery-arch-frame">
+              <img id="galleryImg1" class="gallery-photo" alt="Forever Starts Here pre-wedding portrait" hidden />
+              <div id="galleryEmpty1" class="gallery-empty-state">
+                <div class="star-emblem" aria-hidden="true">✦</div>
+                <span class="frame-num" data-en="FRAME 02" data-mr="फ्रेम ०२">FRAME 02</span>
+                <span class="frame-reserved" data-en="Reserved for Pre-Wedding Photo" data-mr="प्री-वेडिंग फोटोसाठी राखीव">Reserved for Pre-Wedding Photo</span>
+              </div>
+              <button type="button" class="zoom-trigger" data-slot="1" aria-label="Expand Frame 02" hidden>⤢</button>
+              <label class="gallery-upload-btn" for="galleryInput1">
+                <span data-en="Add Couple Photo" data-mr="फोटो जोडा">Add Couple Photo</span>
+              </label>
+              <input type="file" id="galleryInput1" accept="image/*" hidden />
+            </div>
+            <div class="gallery-caption">
+              <h3 data-en="FOREVER STARTS HERE" data-mr="कायमची साथ">FOREVER STARTS HERE</h3>
+              <p data-en="Pre-Wedding Portrait II" data-mr="प्री-वेडिंग छायाचित्र २">Pre-Wedding Portrait II</p>
+            </div>
+          </article>
+
+          <article class="gallery-card paramparik-card tilt-card reveal reveal-delay-3" data-slot="2">
+            <div class="gallery-arch-frame">
+              <img id="galleryImg2" class="gallery-photo" alt="Written in the Stars pre-wedding portrait" hidden />
+              <div id="galleryEmpty2" class="gallery-empty-state">
+                <div class="star-emblem" aria-hidden="true">✦</div>
+                <span class="frame-num" data-en="FRAME 03" data-mr="फ्रेम ०३">FRAME 03</span>
+                <span class="frame-reserved" data-en="Reserved for Pre-Wedding Photo" data-mr="प्री-वेडिंग फोटोसाठी राखीव">Reserved for Pre-Wedding Photo</span>
+              </div>
+              <button type="button" class="zoom-trigger" data-slot="2" aria-label="Expand Frame 03" hidden>⤢</button>
+              <label class="gallery-upload-btn" for="galleryInput2">
+                <span data-en="Add Couple Photo" data-mr="फोटो जोडा">Add Couple Photo</span>
+              </label>
+              <input type="file" id="galleryInput2" accept="image/*" hidden />
+            </div>
+            <div class="gallery-caption">
+              <h3 data-en="WRITTEN IN THE STARS" data-mr="जन्मोजन्मीची गाठ">WRITTEN IN THE STARS</h3>
+              <p data-en="Pre-Wedding Portrait III" data-mr="प्री-वेडिंग छायाचित्र ३">Pre-Wedding Portrait III</p>
+            </div>
+          </article>
+
+          <article class="gallery-card paramparik-card tilt-card reveal reveal-delay-4" data-slot="3">
+            <div class="gallery-arch-frame">
+              <img id="galleryImg3" class="gallery-photo" alt="Two Hearts One Soul pre-wedding portrait" hidden />
+              <div id="galleryEmpty3" class="gallery-empty-state">
+                <div class="star-emblem" aria-hidden="true">✦</div>
+                <span class="frame-num" data-en="FRAME 04" data-mr="फ्रेम ०४">FRAME 04</span>
+                <span class="frame-reserved" data-en="Reserved for Pre-Wedding Photo" data-mr="प्री-वेडिंग फोटोसाठी राखीव">Reserved for Pre-Wedding Photo</span>
+              </div>
+              <button type="button" class="zoom-trigger" data-slot="3" aria-label="Expand Frame 04" hidden>⤢</button>
+              <label class="gallery-upload-btn" for="galleryInput3">
+                <span data-en="Add Couple Photo" data-mr="फोटो जोडा">Add Couple Photo</span>
+              </label>
+              <input type="file" id="galleryInput3" accept="image/*" hidden />
+            </div>
+            <div class="gallery-caption">
+              <h3 data-en="TWO HEARTS, ONE SOUL" data-mr="दोन मने, एक जीव">TWO HEARTS, ONE SOUL</h3>
+              <p data-en="Pre-Wedding Portrait IV" data-mr="प्री-वेडिंग छायाचित्र ४">Pre-Wedding Portrait IV</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: WEDDING CELEBRATIONS SCHEDULE & CALENDAR       -->
+    <!-- ========================================================= -->
+    <section id="events" class="events-section">
+      <svg id="eventsMandalaLeft" class="events-mandala" viewBox="0 0 320 320" aria-hidden="true"></svg>
+
+      <div class="section-shell">
+        <header class="section-header reveal">
+          <p class="section-eyebrow" data-en="MANGAL KARYAKRAM • SAVE THE DATES" data-mr="मंगल कार्यक्रम • शुभ दिन">
+            MANGAL KARYAKRAM • SAVE THE DATES
+          </p>
+          <h2 class="section-title devotional-foil" data-en="WEDDING CELEBRATIONS" data-mr="विवाह सोहळे">
+            WEDDING CELEBRATIONS
+          </h2>
+          <div class="paramparik-divider" aria-hidden="true">
+            <span class="div-line div-line-l"></span>
+            <span class="div-emblem">
+              <svg class="divider-cam-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2c.5 3.2-2 5.4-2 8.2a4 4 0 0 0 8 0c0-2.6-1.8-4.3-2.5-6.2C14.2 5.2 13 3.7 12 2z"></path>
+                <path d="M6 21h12"></path>
+                <path d="M8 17h8l-1 4H9l-1-4z"></path>
+              </svg>
+            </span>
+            <span class="div-line div-line-r"></span>
+          </div>
+          <p class="section-subtitle"
+             data-en="Two joyful days woven with golden turmeric, music, sacred vows, and warm blessings."
+             data-mr="हळद, संगीत, सप्तपदी आणि शुभाशीर्वादाने सजलेले दोन अविस्मरणीय दिवस.">
+            Two joyful days woven with golden turmeric, music, sacred vows, and warm blessings.
+          </p>
+        </header>
+
+        <!-- Interactive Filter Tabs -->
+        <div class="event-tabs-wrap reveal" role="tablist" aria-label="Filter wedding events by date">
+          <div class="event-tabs paramparik-card">
+            <button type="button" class="event-tab active" data-filter="all" role="tab" aria-selected="true" data-en="All Events" data-mr="सर्व सोहळे">All Events</button>
+            <button type="button" class="event-tab" data-filter="24dec" role="tab" aria-selected="false" data-en="24 Dec" data-mr="२४ डिसेंबर">24 Dec</button>
+            <button type="button" class="event-tab" data-filter="25dec" role="tab" aria-selected="false" data-en="25 Dec" data-mr="२५ डिसेंबर">25 Dec</button>
+          </div>
+        </div>
+
+        <!-- Animated Celebrations Timeline Grid -->
+        <div id="eventsGrid" class="events-grid">
+          <!-- Day 1: Haldi & Sangeet -->
+          <article class="event-card event-card-haldi paramparik-card tilt-card reveal reveal-delay-1" data-day="24dec">
+            <div class="event-top-bar">
+              <span class="event-date-chip chip-haldi" data-en="24 DEC 2026" data-mr="२४ डिसें. २०२६">24 DEC 2026</span>
+              <span class="event-icon-badge" aria-hidden="true">☀</span>
+            </div>
+
+            <div class="event-body">
+              <h3 class="event-title" data-en="HALDI &amp; SANGEET" data-mr="हळद व संगीत">HALDI &amp; SANGEET</h3>
+              <p class="event-dayline" data-en="THURSDAY, 24 DECEMBER 2026" data-mr="गुरुवार, दि. २४ डिसेंबर २०२६">THURSDAY, 24 DECEMBER 2026</p>
+              <p class="event-desc"
+                 data-en="An auspicious evening of sacred turmeric, fresh marigolds, joyful melodies, family dances &amp; warm blessings."
+                 data-mr="मंगल हळद, झेंडूची फुले, सुमधुर संगीत, नृत्य आणि कुटुंबीयांच्या आनंदी सोबतीची संध्याकाळ.">
+                An auspicious evening of sacred turmeric, fresh marigolds, joyful melodies, family dances &amp; warm blessings.
+              </p>
+
+              <div class="event-meta-list">
+                <div class="event-meta-row">
+                  <span class="meta-glyph" aria-hidden="true">🕒</span>
+                  <strong data-en="5:00 PM ONWARDS" data-mr="सायं. ५:०० वाजल्यापासून">5:00 PM ONWARDS</strong>
+                </div>
+                <div class="event-meta-row">
+                  <span class="meta-glyph meta-green" aria-hidden="true">📍</span>
+                  <span data-en="Geeta Lawns &amp; Resort, Nashik" data-mr="गीता लॉन्स अँड रिसॉर्ट, नाशिक">Geeta Lawns &amp; Resort, Nashik</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="event-cal-btn" data-cal="haldi">
+              <span aria-hidden="true">📅</span>
+              <span data-en="ADD TO CALENDAR" data-mr="कॅलेंडरमध्ये जतन करा">ADD TO CALENDAR</span>
+            </button>
+          </article>
+
+          <!-- Day 2: Shubh Vivah -->
+          <article class="event-card event-card-vivah paramparik-card tilt-card reveal reveal-delay-2" data-day="25dec">
+            <div class="event-top-bar">
+              <span class="event-date-chip chip-vivah" data-en="25 DEC 2026" data-mr="२५ डिसें. २०२६">25 DEC 2026</span>
+              <span class="event-icon-badge badge-vivah" aria-hidden="true">❀</span>
+            </div>
+
+            <div class="event-body">
+              <h3 class="event-title title-vivah" data-en="SHUBH VIVAH" data-mr="शुभविवाह">SHUBH VIVAH</h3>
+              <p class="event-dayline" data-en="FRIDAY, 25 DECEMBER 2026" data-mr="शुक्रवार, दि. २५ डिसेंबर २०२६">FRIDAY, 25 DECEMBER 2026</p>
+              <p class="event-desc"
+                 data-en="The sacred wedding ceremony as Kunal &amp; Priyanka exchange garlands and take eternal pheras amidst elders' blessings."
+                 data-mr="सप्तपदी, वरमाला आणि वडिलधाऱ्यांच्या शुभाशीर्वादात कुणाल व प्रियंका यांचा पवित्र विवाह सोहळा.">
+                The sacred wedding ceremony as Kunal &amp; Priyanka exchange garlands and take eternal pheras amidst elders' blessings.
+              </p>
+
+              <div class="event-meta-list">
+                <div class="event-meta-row">
+                  <span class="meta-glyph" aria-hidden="true">🕒</span>
+                  <strong data-en="Shubh Muhurat: 6:38 PM" data-mr="शुभमुहूर्त : सायं. ६:३८ वा.">Shubh Muhurat: 6:38 PM</strong>
+                </div>
+                <div class="event-meta-row">
+                  <span class="meta-glyph meta-green" aria-hidden="true">📍</span>
+                  <span data-en="Geeta Lawns &amp; Resort, Nashik" data-mr="गीता लॉन्स अँड रिसॉर्ट, नाशिक">Geeta Lawns &amp; Resort, Nashik</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="event-cal-btn" data-cal="vivah">
+              <span aria-hidden="true">📅</span>
+              <span data-en="ADD TO CALENDAR" data-mr="कॅलेंडरमध्ये जतन करा">ADD TO CALENDAR</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: VENUE SHOWCASE & CLOSING ROYAL FOOTER          -->
+    <!-- ========================================================= -->
+    <section id="venue" class="venue-section">
+      <div class="section-shell section-shell-wide">
+        <article class="venue-card paramparik-card reveal">
+          <!-- Left: Sunlit Garden Lawn Artwork with Ken Burns Motion -->
+          <div class="venue-media">
+            <img src="./assets/venue-lawn.jpg" alt="Geeta Lawns & Resort sunlit floral mandap pathway" class="venue-photo" />
+            <div class="venue-scrim" aria-hidden="true"></div>
+            <span class="venue-photo-label" data-en="ALL CELEBRATIONS VENUE" data-mr="सर्व सोहळ्यांचे ठिकाण">
+              ALL CELEBRATIONS VENUE
+            </span>
+          </div>
+
+          <!-- Right: Venue Address, Google Maps & Copy Action -->
+          <div class="venue-details">
+            <p class="venue-eyebrow" data-en="VIVAH STHAL • THE VENUE" data-mr="विवाह स्थळ • ठिकाण">
+              VIVAH STHAL • THE VENUE
+            </p>
+            <h2 class="venue-heading devotional-foil" data-en="GEETA LAWNS &amp; RESORT, NASHIK" data-mr="गीता लॉन्स अँड रिसॉर्ट, नाशिक">
+              GEETA LAWNS &amp; RESORT, NASHIK
+            </h2>
+            <p class="venue-desc"
+               data-en="A serene, lush green lawn &amp; resort in Gangapur, Nashik — an enchanting floral setting to gather with loved ones and celebrate every sacred ritual with joy."
+               data-mr="गंगापूर, नाशिक येथील निसर्गरम्य, प्रशस्त आणि मंगलमय परिसर — कुटुंबीय आणि आप्तेष्टांसोबत आनंद द्विगुणित करणारे ठिकाण.">
+              A serene, lush green lawn &amp; resort in Gangapur, Nashik — an enchanting floral setting to gather with loved ones and celebrate every sacred ritual with joy.
+            </p>
+
+            <div class="venue-address-box">
+              <div class="addr-label-row">
+                <span class="addr-pin" aria-hidden="true">📍</span>
+                <span class="addr-label" data-en="VENUE ADDRESS" data-mr="पत्ता">VENUE ADDRESS</span>
+              </div>
+              <p class="addr-text"
+                 data-en="Geeta Lawns &amp; Resort, Near D.N. Patil Petrol Pump, At Gangapur, Nashik, Maharashtra"
+                 data-mr="गीता लॉन्स अँड रिसॉर्ट, डी. एन. पाटील पेट्रोल पंपाजवळ, गंगापूर, नाशिक">
+                Geeta Lawns &amp; Resort, Near D.N. Patil Petrol Pump, At Gangapur, Nashik, Maharashtra
+              </p>
+            </div>
+
+            <div class="venue-actions">
+              <a href="https://www.google.com/maps/search/?api=1&query=Geeta+Lawns+and+Resort+Near+DN+Patil+Petrol+Pump+Gangapur+Nashik"
+                 target="_blank" rel="noopener noreferrer" class="btn-paramparik">
+                <span aria-hidden="true">➤</span>
+                <span data-en="Open in Google Maps" data-mr="गुगल मॅप्सवर पहा">Open in Google Maps</span>
+              </a>
+              <button type="button" id="copyAddressBtn" class="btn-outline-gold">
+                <span aria-hidden="true">⧉</span>
+                <span data-en="Copy Address" data-mr="पत्ता कॉपी करा">Copy Address</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer reveal">
+      <div class="footer-shell">
+        <div class="footer-ornaments" aria-hidden="true">
+          <span class="footer-dhol" id="footerDholLeft"></span>
+          <span class="footer-lotus" id="footerLotus"></span>
+          <span class="footer-dhol" id="footerDholRight"></span>
+        </div>
+
+        <p class="footer-blessing">॥ शुभं भवतु ॥</p>
+        <h2 class="footer-names devotional-foil" data-en="KUNAL &amp; PRIYANKA" data-mr="कुणाल व प्रियंका">KUNAL &amp; PRIYANKA</h2>
+        <p class="footer-quote"
+           data-en="&ldquo;Your warm presence and heartfelt blessings are the greatest gift of all.&rdquo;"
+           data-mr="“आपली स्नेहपूर्ण उपस्थिती आणि मनःपूर्वक शुभाशीर्वाद हीच आमच्यासाठी सर्वात मोठी भेट आहे.”">
+          &ldquo;Your warm presence and heartfelt blessings are the greatest gift of all.&rdquo;
+        </p>
+        <p class="footer-meta" data-en="24 &amp; 25 DECEMBER 2026 • GEETA LAWNS &amp; RESORT, NASHIK" data-mr="२४ व २५ डिसेंबर २०२६ • गीता लॉन्स अँड रिसॉर्ट, नाशिक">
+          24 &amp; 25 DECEMBER 2026 • GEETA LAWNS &amp; RESORT, NASHIK
+        </p>
+
+        <button type="button" id="footerReplayBtn" class="footer-replay-btn">
+          <span aria-hidden="true">↻</span>
+          <span data-en="Replay Shubh Nimantran Intro" data-mr="शुभ निमंत्रण पुन्हा पहा">Replay Shubh Nimantran Intro</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Fullscreen Lightbox Modal for Gallery Photos -->
+  <div id="galleryLightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Photo Lightbox" hidden>
+    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close lightbox">✕</button>
+    <button type="button" id="lightboxPrev" class="lightbox-nav lightbox-prev" aria-label="Previous photo">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="Pre-wedding photo preview" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" id="lightboxNext" class="lightbox-nav lightbox-next" aria-label="Next photo">›</button>
+  </div>
+
+  <div id="toast-box" class="toast-box" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
