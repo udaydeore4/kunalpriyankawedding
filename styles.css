@@ -1807,21 +1807,27 @@ body.revealed .hero-stagger {
   .couple-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-aspect-ratio: 4/5) {
   .curtain-img { object-fit: fill; }
   .hero-courtyard-bg {
     top: 64px;
     background-image: url('./assets/hero-courtyard-mobile.jpg');
     background-size: 100% 100%;
     background-position: center top;
+    animation: kenBurnsMobile 20s ease-in-out infinite;
   }
   .hero-center-mist {
     top: 64px;
     background:
-      radial-gradient(ellipse 68% 64% at 50% 54%, rgba(255, 251, 242, 0.54) 0%, rgba(255, 250, 238, 0.24) 68%, rgba(253, 243, 223, 0.06) 100%),
-      linear-gradient(180deg, rgba(255, 251, 242, 0.14) 0%, transparent 24%, transparent 80%, rgba(250, 240, 218, 0.85) 100%);
+      radial-gradient(ellipse 62% 52% at 50% 56%, rgba(255, 251, 242, 0.52) 0%, rgba(255, 250, 238, 0.2) 66%, transparent 100%),
+      linear-gradient(180deg, transparent 0%, transparent 26%, transparent 82%, rgba(250, 240, 218, 0.85) 100%);
   }
   .curtain-center { margin-top: 64px; }
+}
+
+@keyframes kenBurnsMobile {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.02); }
 }
 
 @media (max-width: 540px) {
