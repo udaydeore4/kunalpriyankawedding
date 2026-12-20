@@ -79,26 +79,17 @@ html.lang-mr .devotional-foil {
 
 .font-script { font-family: var(--font-script); }
 
-/* Shimmering Metallic Kumkum-Gold Foil Typography */
+/* Crisp Metallic Kumkum-Gold Foil Typography (Zero-Repaint Static Gradient) */
 .devotional-foil {
   background: linear-gradient(
-    90deg,
+    135deg,
     #7C141C 0%,
-    #B2222B 24%,
-    #C77A14 50%,
-    #8E1B24 76%,
-    #B88420 100%
+    #B2222B 45%,
+    #C77A14 100%
   );
-  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shimmerText 7s linear infinite;
-}
-
-@keyframes shimmerText {
-  0%   { background-position: 0% center; }
-  100% { background-position: 220% center; }
 }
 
 #particle-canvas {
@@ -139,15 +130,13 @@ html.lang-mr .devotional-foil {
 .paramparik-card {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(165deg, rgba(255, 253, 248, 0.96) 0%, rgba(253, 243, 225, 0.94) 100%);
+  background: linear-gradient(165deg, rgba(255, 253, 248, 0.98) 0%, rgba(253, 243, 225, 0.97) 100%);
   border: 1.5px solid rgba(184, 132, 32, 0.36);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   box-shadow:
-    0 22px 52px rgba(67, 26, 11, 0.09),
-    0 4px 16px rgba(142, 27, 36, 0.05),
+    0 18px 42px rgba(67, 26, 11, 0.08),
+    0 4px 14px rgba(142, 27, 36, 0.04),
     inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.28s ease-out;
+  transition: border-color 0.25s ease, transform 0.25s ease-out;
 }
 
 .paramparik-card:hover {
@@ -224,12 +213,7 @@ html.lang-mr .devotional-foil {
 }
 
 .pulse-auspicious {
-  animation: pulseShadow 2.4s ease-in-out infinite;
-}
-
-@keyframes pulseShadow {
-  0%, 100% { box-shadow: 0 10px 26px rgba(142, 27, 36, 0.3), 0 0 0 0 rgba(230, 138, 0, 0.45); }
-  50%      { box-shadow: 0 12px 30px rgba(142, 27, 36, 0.38), 0 0 0 12px rgba(230, 138, 0, 0); }
+  box-shadow: 0 10px 28px rgba(142, 27, 36, 0.32), 0 0 0 4px rgba(230, 138, 0, 0.2);
 }
 
 .paramparik-divider {
@@ -339,7 +323,6 @@ html.lang-mr .devotional-foil {
   inset: 0;
   width: 100%;
   height: 100%;
-  animation: spinSlow 45s linear infinite;
 }
 
 .seal-inner-text {
@@ -428,9 +411,7 @@ html.lang-mr .devotional-foil {
   right: 0;
   height: 64px;
   z-index: 45;
-  background: rgba(255, 251, 242, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 251, 242, 0.97);
   border-bottom: 1px solid rgba(184, 132, 32, 0.28);
 }
 
@@ -567,13 +548,6 @@ html.lang-mr .devotional-foil {
   background-image: url('./assets/hero-courtyard.jpg');
   background-size: cover;
   background-position: center;
-  animation: kenBurns 24s ease-in-out infinite;
-  will-change: transform;
-}
-
-@keyframes kenBurns {
-  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
-  50%      { transform: scale(1.07) translate3d(-1%, -0.8%, 0); }
 }
 
 /* Soft Luminous Wash Preserving Vivid Side Florals & Crisp Center Readability */
@@ -639,14 +613,7 @@ body.revealed .hero-stagger {
   font-size: 9px;
 }
 
-.float-soft {
-  animation: floatSoft 4.8s ease-in-out infinite;
-}
-
-@keyframes floatSoft {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-7px); }
-}
+.float-soft { }
 
 .hero-blessing-eyebrow {
   margin: 0 0 10px;
@@ -798,13 +765,11 @@ body.revealed .hero-stagger {
 .couple-mandala-l {
   top: 24px;
   left: -80px;
-  animation: spinSlow 65s linear infinite;
 }
 
 .couple-mandala-r {
   bottom: 24px;
   right: -80px;
-  animation: spinSlow 90s linear infinite reverse;
 }
 
 .section-shell {
@@ -1074,7 +1039,6 @@ body.revealed .hero-stagger {
   inset: 0;
   width: 100%;
   height: 100%;
-  animation: spinSlow 24s linear infinite;
 }
 
 .bridge-amp {
@@ -1280,8 +1244,7 @@ body.revealed .hero-stagger {
   position: fixed;
   inset: 0;
   z-index: 95;
-  background: rgba(28, 7, 13, 0.92);
-  backdrop-filter: blur(10px);
+  background: rgba(24, 6, 11, 0.96);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1359,7 +1322,11 @@ body.revealed .hero-stagger {
   height: clamp(220px, 28vw, 340px);
   opacity: 0.18;
   pointer-events: none;
-  animation: spinSlow 70s linear infinite;
+}
+
+.couple-section, .gallery-section, .events-section, .venue-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 640px;
 }
 
 .event-tabs-wrap {
@@ -1587,8 +1554,11 @@ body.revealed .hero-stagger {
   height: 100%;
   object-fit: cover;
   display: block;
-  animation: kenBurns 24s ease-in-out infinite;
-  will-change: transform;
+  transition: transform 0.7s ease;
+}
+
+.venue-card:hover .venue-photo {
+  transform: scale(1.04);
 }
 
 .venue-scrim {
@@ -1814,7 +1784,6 @@ body.revealed .hero-stagger {
     background-image: url('./assets/hero-courtyard-mobile.jpg');
     background-size: 100% 100%;
     background-position: center top;
-    animation: kenBurnsMobile 20s ease-in-out infinite;
   }
   .hero-center-mist {
     top: 64px;
@@ -1823,11 +1792,6 @@ body.revealed .hero-stagger {
       linear-gradient(180deg, transparent 0%, transparent 26%, transparent 82%, rgba(250, 240, 218, 0.85) 100%);
   }
   .curtain-center { margin-top: 64px; }
-}
-
-@keyframes kenBurnsMobile {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.02); }
 }
 
 @media (max-width: 540px) {

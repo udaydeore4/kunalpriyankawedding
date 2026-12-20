@@ -156,8 +156,19 @@ function showToast(msg) {
 function updateScrollProgress() {
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
   const pct = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
-  scrollProgress.style.width = `${pct.toFixed(2)}%`;
+  scrollProgress.style.width = `${pct.toFixed(1)}%`;
 }
+
+let scrollTick = false;
+window.addEventListener("scroll", () => {
+  if (!scrollTick) {
+    scrollTick = true;
+    requestAnimationFrame(() => {
+      updateScrollProgress();
+      scrollTick = false;
+    });
+  }
+}, { passive: true });
 
 function stopReel(notify = false) {
   reelActive = false;
@@ -176,7 +187,7 @@ function stepReel() {
     stopReel(true);
     return;
   }
-  window.scrollBy(0, 1.35);
+  window.scrollBy({ top: 1.8, behavior: "instant" });
   reelRaf = requestAnimationFrame(stepReel);
 }
 
@@ -193,7 +204,6 @@ reelBtn.addEventListener("click", () => {
 
 window.addEventListener("wheel", () => { if (reelActive) stopReel(false); }, { passive: true });
 window.addEventListener("touchmove", () => { if (reelActive) stopReel(false); }, { passive: true });
-window.addEventListener("scroll", updateScrollProgress, { passive: true });
 
 /* Reveal Observer */
 const revealObserver = new IntersectionObserver((entries) => {
@@ -495,93 +505,114 @@ function updateCountdown() {
 }
 
 /* ----------------------------------------------------------
-   7. DRIFTING MARIGOLD, KUMKUM & TORAN PETALS + SPARKLES
+   7. LIGHTWEIGHT 60FPS CANVAS PETALS (ZERO DOM THRASH)
    ---------------------------------------------------------- */
 const canvas = document.getElementById("particle-canvas");
 const ctx = canvas.getContext("2d");
-const sparkleLayer = document.getElementById("sparkle-layer");
 const PETAL_COLORS = [
-  "rgba(230, 138, 0, 0.56)",
-  "rgba(142, 27, 36, 0.44)",
-  "rgba(31, 92, 54, 0.34)",
-  "rgba(244, 198, 92, 0.58)"
+  "rgba(230, 138, 0, 0.52)",
+  "rgba(142, 27, 36, 0.4)",
+  "rgba(31, 92, 54, 0.3)",
+  "rgba(244, 198, 92, 0.54)"
 ];
 const petals = [];
-let lastSparkleTime = 0;
+let particleRaf = null;
+let lastTrail = 0;
 
 window.addEventListener("pointermove", (e) => {
   const now = performance.now();
-  if (now - lastSparkleTime < 48) return;
-  lastSparkleTime = now;
-
-  const s = document.createElement("span");
-  s.className = "magic-sparkle";
-  s.style.left = `${e.clientX}px`;
-  s.style.top = `${e.clientY}px`;
-  sparkleLayer.appendChild(s);
-  setTimeout(() => s.remove(), 730);
+  if (now - lastTrail < 85 || petals.length > 36) return;
+  lastTrail = now;
+  petals.push({
+    x: e.clientX,
+    y: e.clientY,
+    vx: (Math.random() - 0.5) * 0.9,
+    vy: -0.6 - Math.random() * 0.7,
+    size: 3.5 + Math.random() * 2,
+    rot: 0,
+    vRot: 0,
+    life: 0.9,
+    isSpark: true,
+    color: "rgba(244, 198, 92, 0.8)"
+  });
 }, { passive: true });
 
 function resizeCanvas() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.floor(window.innerWidth * dpr);
-  canvas.height = Math.floor(window.innerHeight * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
 }
 
 function makePetal(x, y, burst = false) {
   return {
     x: x ?? Math.random() * window.innerWidth,
     y: y ?? Math.random() * window.innerHeight,
-    vx: burst ? (Math.random() - 0.5) * 6.5 : (Math.random() - 0.5) * 0.45,
-    vy: burst ? (Math.random() - 0.65) * 5.2 : 0.48 + Math.random() * 0.72,
-    size: 4.5 + Math.random() * 5.5,
+    vx: burst ? (Math.random() - 0.5) * 5.5 : (Math.random() - 0.5) * 0.4,
+    vy: burst ? (Math.random() - 0.65) * 4.5 : 0.55 + Math.random() * 0.65,
+    size: 4.5 + Math.random() * 4.5,
     rot: Math.random() * Math.PI * 2,
-    vRot: (Math.random() - 0.5) * 0.03,
+    vRot: (Math.random() - 0.5) * 0.025,
     life: burst ? 1 : Infinity,
+    isSpark: false,
     color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)]
   };
 }
 
-function burstPetals(x, y, n = 36) {
+function burstPetals(x, y, n = 24) {
   for (let i = 0; i < n; i++) petals.push(makePetal(x, y, true));
 }
 
 function renderParticles() {
-  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  if (document.hidden) {
+    particleRaf = null;
+    return;
+  }
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
   for (let i = petals.length - 1; i >= 0; i--) {
     const p = petals[i];
-    p.x += p.vx + Math.sin(p.y * 0.014) * 0.28;
+    p.x += p.vx;
     p.y += p.vy;
     p.rot += p.vRot;
 
     if (p.life !== Infinity) {
-      p.vy += 0.08;
-      p.life -= 0.014;
+      if (!p.isSpark) p.vy += 0.08;
+      p.life -= p.isSpark ? 0.032 : 0.018;
       if (p.life <= 0) { petals.splice(i, 1); continue; }
-    } else if (p.y > window.innerHeight + 18) {
-      p.y = -16;
-      p.x = Math.random() * window.innerWidth;
+    } else if (p.y > canvas.height + 16) {
+      p.y = -14;
+      p.x = Math.random() * canvas.width;
     }
 
     ctx.save();
     ctx.globalAlpha = p.life === Infinity ? 1 : p.life;
     ctx.translate(p.x, p.y);
-    ctx.rotate(p.rot);
     ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, p.size, p.size * 0.54, 0, 0, Math.PI * 2);
-    ctx.fill();
+    if (p.isSpark) {
+      ctx.beginPath();
+      ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.rotate(p.rot);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.size, p.size * 0.54, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.restore();
   }
-  requestAnimationFrame(renderParticles);
+  particleRaf = requestAnimationFrame(renderParticles);
 }
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && !particleRaf) {
+    particleRaf = requestAnimationFrame(renderParticles);
+  }
+});
 
 /* Boot */
 hydrateDecor();
 resizeCanvas();
-for (let i = 0; i < 28; i++) petals.push(makePetal());
-renderParticles();
+const initialCount = window.innerWidth < 768 ? 10 : 14;
+for (let i = 0; i < initialCount; i++) petals.push(makePetal());
+particleRaf = requestAnimationFrame(renderParticles);
 updateCountdown();
 setInterval(updateCountdown, 1000);
 updateScrollProgress();
