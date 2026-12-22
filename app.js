@@ -245,26 +245,6 @@ document.querySelectorAll(".tilt-card").forEach((card) => {
   });
 });
 
-function bindPortraitInput(inputId, imgId, placeholderId, nameLabel) {
-  const input = document.getElementById(inputId);
-  const img = document.getElementById(imgId);
-  const placeholder = document.getElementById(placeholderId);
-  if (!input || !img || !placeholder) return;
-
-  input.addEventListener("change", () => {
-    const file = input.files && input.files[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    img.src = url;
-    img.hidden = false;
-    placeholder.style.display = "none";
-    showToast(currentLang === "mr" ? `${nameLabel} फोटो लोड केला` : `${nameLabel} portrait updated`);
-  });
-}
-
-bindPortraitInput("groomPhotoInput", "groomPreviewImg", "groomPlaceholder", "Kunal");
-bindPortraitInput("bridePhotoInput", "bridePreviewImg", "bridePlaceholder", "Priyanka");
-
 const coupleHeartBtn = document.getElementById("coupleHeartBtn");
 if (coupleHeartBtn) {
   coupleHeartBtn.addEventListener("click", (e) => {
@@ -277,12 +257,10 @@ if (coupleHeartBtn) {
 /* ----------------------------------------------------------
    5B. SECTION 3: PRE-WEDDING JHAROKHA GALLERY & LIGHTBOX
    ---------------------------------------------------------- */
-const galleryPhotos = [null, null, null, null];
+const galleryPhotos = ["./assets/prewed-1.jpg", "./assets/prewed-2.jpg"];
 const GALLERY_CAPTIONS = [
-  { en: "THE BEGINNING • Pre-Wedding Portrait I", mr: "सुंदर सुरुवात • प्री-वेडिंग छायाचित्र १" },
-  { en: "FOREVER STARTS HERE • Pre-Wedding Portrait II", mr: "कायमची साथ • प्री-वेडिंग छायाचित्र २" },
-  { en: "WRITTEN IN THE STARS • Pre-Wedding Portrait III", mr: "जन्मोजन्मीची गाठ • प्री-वेडिंग छायाचित्र ३" },
-  { en: "TWO HEARTS, ONE SOUL • Pre-Wedding Portrait IV", mr: "दोन मने, एक जीव • प्री-वेडिंग छायाचित्र ४" }
+  { en: "GOLDEN HORIZON • Pre-Wedding Portrait I", mr: "सोनेरी किनारा • प्री-वेडिंग छायाचित्र १" },
+  { en: "TIMELESS WARMTH • Pre-Wedding Portrait II", mr: "जन्मोजन्मीची गाठ • प्री-वेडिंग छायाचित्र २" }
 ];
 let activeLightboxIdx = -1;
 
@@ -292,19 +270,14 @@ const galleryLightbox = document.getElementById("galleryLightbox");
 const lightboxImg = document.getElementById("lightboxImg");
 const lightboxCaption = document.getElementById("lightboxCaption");
 
-function toLocaleDigit(n) {
-  return currentLang === "mr" ? String(n).replace(/\d/g, (d) => MR_DIGITS[Number(d)]) : String(n);
-}
-
 function updateGalleryStatus() {
-  const count = galleryPhotos.filter(Boolean).length;
   if (galleryStatusText) {
     galleryStatusText.textContent = currentLang === "mr"
-      ? `${toLocaleDigit(count)} / ४ फोटो जोडले`
-      : `${count} / 4 Couple Photos Added`;
+      ? "२ प्री-वेडिंग छायाचित्रे"
+      : "2 Pre-Wedding Portraits";
   }
   if (openFirstLightboxBtn) {
-    openFirstLightboxBtn.disabled = count === 0;
+    openFirstLightboxBtn.disabled = false;
   }
 }
 
@@ -332,36 +305,14 @@ function stepLightbox(dir) {
   openLightbox(filled[nextPos]);
 }
 
-[0, 1, 2, 3].forEach((idx) => {
-  const input = document.getElementById(`galleryInput${idx}`);
+[0, 1].forEach((idx) => {
   const img = document.getElementById(`galleryImg${idx}`);
-  const empty = document.getElementById(`galleryEmpty${idx}`);
   const zoomBtn = document.querySelector(`.zoom-trigger[data-slot="${idx}"]`);
-  const uploadLbl = document.querySelector(`label[for="galleryInput${idx}"] span`);
-
-  if (input) {
-    input.addEventListener("change", () => {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      galleryPhotos[idx] = url;
-      img.src = url;
-      img.hidden = false;
-      empty.style.display = "none";
-      if (zoomBtn) zoomBtn.hidden = false;
-      if (uploadLbl) {
-        uploadLbl.dataset.en = "Change Photo";
-        uploadLbl.dataset.mr = "फोटो बदला";
-        uploadLbl.textContent = currentLang === "mr" ? "फोटो बदला" : "Change Photo";
-      }
-      updateGalleryStatus();
-      showToast(currentLang === "mr" ? `फ्रेम ${toLocaleDigit(idx + 1)} अपडेट झाली` : `Frame 0${idx + 1} updated`);
-    });
-  }
-
   if (img) img.addEventListener("click", () => openLightbox(idx));
   if (zoomBtn) zoomBtn.addEventListener("click", () => openLightbox(idx));
 });
+
+updateGalleryStatus();
 
 if (openFirstLightboxBtn) {
   openFirstLightboxBtn.addEventListener("click", () => {
