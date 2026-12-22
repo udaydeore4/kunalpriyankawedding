@@ -257,10 +257,19 @@ if (coupleHeartBtn) {
 /* ----------------------------------------------------------
    5B. SECTION 3: PRE-WEDDING JHAROKHA GALLERY & LIGHTBOX
    ---------------------------------------------------------- */
-const galleryPhotos = ["./assets/prewed-1.jpg", "./assets/prewed-2.jpg"];
+const galleryPhotos = [
+  "./assets/prewed-1.jpg",
+  "./assets/prewed-2.jpg",
+  "./assets/prewed-3.jpg",
+  "./assets/couple-1.jpg",
+  "./assets/couple-2.jpg"
+];
 const GALLERY_CAPTIONS = [
   { en: "GOLDEN HORIZON • Pre-Wedding Portrait I", mr: "सोनेरी किनारा • प्री-वेडिंग छायाचित्र १" },
-  { en: "TIMELESS WARMTH • Pre-Wedding Portrait II", mr: "जन्मोजन्मीची गाठ • प्री-वेडिंग छायाचित्र २" }
+  { en: "TIMELESS WARMTH • Pre-Wedding Portrait II", mr: "जन्मोजन्मीची गाठ • प्री-वेडिंग छायाचित्र २" },
+  { en: "SUNSET PROMISE • Pre-Wedding Portrait III", mr: "संध्याकाळचा वचनबंध • प्री-वेडिंग छायाचित्र ३" },
+  { en: "EVERYDAY SMILES • Candid Moment I", mr: "सहज सुंदर हास्य • गोड आठवण १" },
+  { en: "ALWAYS TOGETHER • Candid Moment II", mr: "कायमची सोबत • गोड आठवण २" }
 ];
 let activeLightboxIdx = -1;
 
@@ -273,8 +282,8 @@ const lightboxCaption = document.getElementById("lightboxCaption");
 function updateGalleryStatus() {
   if (galleryStatusText) {
     galleryStatusText.textContent = currentLang === "mr"
-      ? "२ प्री-वेडिंग छायाचित्रे"
-      : "2 Pre-Wedding Portraits";
+      ? "५ सुंदर छायाचित्रे"
+      : "5 Couple Portraits";
   }
   if (openFirstLightboxBtn) {
     openFirstLightboxBtn.disabled = false;
@@ -305,7 +314,7 @@ function stepLightbox(dir) {
   openLightbox(filled[nextPos]);
 }
 
-[0, 1].forEach((idx) => {
+[0, 1, 2, 3, 4].forEach((idx) => {
   const img = document.getElementById(`galleryImg${idx}`);
   const zoomBtn = document.querySelector(`.zoom-trigger[data-slot="${idx}"]`);
   if (img) img.addEventListener("click", () => openLightbox(idx));
